@@ -1,0 +1,22 @@
+{% extends 'books/base.html' %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>
+        {{ book.title }}
+        {% if book.is_long_read %}
+            <span class="badge">Katta hajmli</span>
+        {% endif %}
+    </h2>
+    <p><strong>Muallif:</strong> {{ book.author }}</p>
+    <p><strong>Kategoriya:</strong> {{ book.get_category_display }}</p>
+    <p><strong>Narxi:</strong> {{ book.price }} so‘m</p>
+    <p><strong>Sahifalar soni:</strong> {{ book.pages }} bet</p>
+    <p><strong>Sotuvda mavjudligi:</strong> {% if book.in_stock %}Bor{% else %}Tugagan{% endif %}</p>
+    <p><strong>Qo‘shilgan sana:</strong> {{ book.created_at|date:"d.m.Y H:i" }}</p>
+    <br>
+    <a href="{% url 'book_list' %}">← Ro‘yxatga qaytish</a>
+</div>
+{% endblock %}

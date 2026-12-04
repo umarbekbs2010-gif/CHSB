@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Kitoblar katalogi{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; }
+        .card { border: 1px solid #ddd; padding: 15px; margin-bottom: 12px; border-radius: 8px; }
+        .badge { background: #eef; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+        .filters a { margin-right: 10px; text-decoration: none; }
+        .active { font-weight: bold; text-decoration: underline !important; }
+    </style>
+</head>
+<body>
+    <h1><a href="{% url 'book_list' %}" style="text-decoration:none; color:#222;">Kitoblar katalogi</a></h1>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>
